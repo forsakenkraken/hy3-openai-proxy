@@ -1,0 +1,22 @@
+# Docker Compose for the Hy3 OpenAI-compatible proxy.
+#
+# Run:    docker compose up -d
+# Logs:   docker compose logs -f
+# Stop:   docker compose down
+#
+# All config comes from the .env file (copy .env.example → .env and edit).
+
+services:
+  hy3-proxy:
+    build: .
+    image: hy3-openai-proxy:latest
+    container_name: hy3-openai-proxy
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8787}:${PORT:-8787}"
+    env_file:
+      - .env
+    # If you don't have a .env file yet, the container falls back to
+    # the env vars defined in the Dockerfile.
+    environment:
+      - HOST=0.0.0.0

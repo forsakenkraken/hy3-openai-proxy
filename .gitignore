@@ -1,0 +1,55 @@
+# ─── Python (proxy/) ────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+env/
+*.egg
+
+# ─── Node.js (admin/) ───────────────────────────────────────────
+node_modules/
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+.npm
+.pnpm-store/
+
+# ─── Environment & secrets ─────────────────────────────────────
+.env
+.env.local
+.env.*.local
+*.env
+!*.env.example
+!.env.example
+
+# ─── IDE / OS ──────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ─── Logs & tmp ────────────────────────────────────────────────
+*.log
+*.pid
+/tmp/
+.cache/
+
+# ─── Database ──────────────────────────────────────────────────
+*.db
+*.sqlite
+*.sqlite3
+prisma/*.db-journal
+
+# ─── Build artifacts ───────────────────────────────────────────
+*.tar
+*.zip
