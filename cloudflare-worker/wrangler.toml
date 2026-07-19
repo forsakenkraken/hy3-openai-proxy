@@ -1,0 +1,32 @@
+name = "hy3-openai-proxy"
+main = "src/index.ts"
+compatibility_date = "2025-01-15"
+
+# ─── Runtime config ────────────────────────────────────────────────────
+# Workers run on the V8 isolate — no Node.js, no Python, no fs.
+# All env vars below are exposed to the Worker via `env`. Set them
+# in the Cloudflare dashboard OR via `wrangler secret put NAME`.
+
+[vars]
+HY3_SPACE_URL = "https://tencent-hy3.hf.space"
+HY3_API_NAME = "/chat"
+HY3_MODEL_NAME = "hy3"
+HY3_DEFAULT_REASONING_EFFORT = "high"
+# Note: PROXY_API_KEY should be set via `wrangler secret put` (not in plain text here)
+# Optional: pin a specific fn_index. Leave 0 to auto-discover from /gradio_api/info.
+HY3_FN_INDEX = "8"
+
+# ─── Observability ─────────────────────────────────────────────────────
+[observability]
+enabled = true
+
+# ─── Limits (Workers Paid plan required for higher limits) ────────────
+# Free plan: 10 ms CPU, 100k requests/day
+# Paid plan ($5/mo): 50 ms CPU default (can request up to 5 min), 10M requests/day
+# SSE streaming works on both plans but the longer CPU time helps with large
+# responses. The actual wall-clock time can be much longer than the CPU
+# time because waiting on the upstream Space doesn't count as CPU.
+
+# ─── Local dev ─────────────────────────────────────────────────────────
+# Run `wrangler dev` to start a local dev server on http://localhost:8787
+# It reads vars from this file. Use `.dev.vars` for local-only secrets.

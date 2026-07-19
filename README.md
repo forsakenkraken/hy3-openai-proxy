@@ -3,8 +3,16 @@
 An OpenAI-compatible HTTP proxy that exposes the **Tencent Hy3** chat model
 (hosted on Hugging Face Spaces at
 [`tencent/Hy3`](https://huggingface.co/spaces/tencent/Hy3)) as a standard
-OpenAI Chat Completions API server — **plus a built-in admin panel** for
-testing, exploring, and monitoring the proxy.
+OpenAI Chat Completions API server — **plus a built-in admin panel** and
+**Cloudflare Worker edition** for edge deployment.
+
+Three deployment options included:
+
+| Edition | Runtime | Best for |
+|---|---|---|
+| **`proxy/`** | Python FastAPI | Local dev, self-hosted, full control |
+| **`cloudflare-worker/`** | TypeScript on Cloudflare Workers | Edge deployment, zero ops, low latency |
+| **`admin/`** | Next.js 16 + TypeScript | Web UI for testing / monitoring either backend |
 
 Drop-in backend for **OpenClaw**, **Hermes Agent**, **Agent Zero**,
 **LangChain**, **vLLM-style clients**, and the **official OpenAI Python SDK**.
@@ -15,7 +23,7 @@ Drop-in backend for **OpenClaw**, **Hermes Agent**, **Agent Zero**,
 
 ```
 hy3-openai-proxy/
-├── proxy/                  # Python FastAPI proxy (the backend)
+├── proxy/                  # Python FastAPI proxy (self-hosted backend)
 │   ├── hy3_proxy/          # Source code
 │   ├── tests/              # 51 unit tests + 9 e2e tests
 │   ├── Dockerfile          # One-command Docker deploy
@@ -23,7 +31,17 @@ hy3-openai-proxy/
 │   ├── requirements.txt
 │   └── .env.example
 │
-├── admin/                  # Next.js 16 admin panel (the frontend)
+├── cloudflare-worker/      # Cloudflare Worker edition (edge backend)
+│   ├── src/
+│   │   ├── index.ts        # Hono app, routes, auth
+│   │   ├── translator.ts   # OpenAI request → Gradio queue/join
+│   │   ├── gradio.ts       # Gradio wire protocol client (no gradio_client!)
+│   │   ├── streamer.ts     # Gradio diff events → OpenAI SSE chunks
+│   │   └── types.ts
+│   ├── wrangler.toml
+│   └── README.md           # Cloudflare-specific deploy instructions
+│
+├── admin/                  # Next.js 16 admin panel (frontend UI)
 │   ├── src/
 │   │   ├── app/            # Next.js App Router (single-page admin)
 │   │   ├── components/admin/   # Dashboard, Playground, Tool Tester, API Ref

@@ -1,0 +1,21 @@
+{
+  "name": "hy3-openai-proxy-worker",
+  "version": "0.1.0",
+  "description": "Cloudflare Worker that exposes the Tencent Hy3 HuggingFace Space as an OpenAI-compatible API.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "tail": "wrangler tail",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "hono": "^4.6.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250101.0",
+    "typescript": "^5.6.0",
+    "wrangler": "^3.95.0"
+  }
+}

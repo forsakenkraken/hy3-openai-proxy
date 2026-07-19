@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+.wrangler/
+.dev.vars
+
+# Build output
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Logs
+*.log
+wrangler-debug.log
+
+# TypeScript
+*.tsbuildinfo
+
+# Test artifacts
+test/coverage/
